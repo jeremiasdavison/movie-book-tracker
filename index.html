@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search books and movies and keep a catalog of the titles you care about.">
+  <title>Movie and Book Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <img src="images/icon.svg" alt="" width="40" height="40">
+    <h1>Movie and Book Tracker</h1>
+  </header>
+
+  <main>
+    <section class="search" aria-labelledby="search-title">
+      <h2 id="search-title">Search</h2>
+      <form id="search-form" class="search-form">
+        <label for="search-type" class="visually-hidden">Type</label>
+        <select id="search-type">
+          <option value="book">Books</option>
+          <option value="movie">Movies</option>
+        </select>
+        <label for="search-input" class="visually-hidden">Title or author</label>
+        <input type="search" id="search-input" placeholder="Search by title or author" required>
+        <button type="submit" class="btn">Search</button>
+      </form>
+      <p id="search-message" class="message" role="status"></p>
+      <div id="search-results" class="grid"></div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Catalog</h2>
+      <p id="catalog-message" class="message" role="status"></p>
+      <div id="catalog-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>WDD 330 final project &middot; Jeremias Davison &middot; Data from Open Library and OMDb</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
