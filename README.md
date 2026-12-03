@@ -1,6 +1,12 @@
 # Movie and Book Tracker
 
-WDD 330 final project. A tracker where you search books (Open Library) and movies (OMDb) and keep a catalog of titles.
+WDD 330 final project. A personal tracker where you search books (Open Library) and movies (OMDb) and organize them in lists.
+
+## Features
+- Search books and movies
+- Library with filters: All, Favorites, Waitlist, In progress, Finished, Not recommended
+- Like / Reading-Watching / Finished / Not recommended buttons
+- Data saved in localStorage
 
 ## Setup
 1. Get a free key at https://www.omdbapi.com/apikey.aspx
@@ -9,5 +15,5 @@ WDD 330 final project. A tracker where you search books (Open Library) and movie
 
 ## Structure
 - `index.html`, `css/styles.css`
-- `js/app.js`, `api.js`, `render.js`, `storage.js`, `share.js`, `config.js`
+- `js/app.js`, `api.js`, `storage.js`, `render.js`, `share.js`, `config.js`
 - `data/defaults.json`

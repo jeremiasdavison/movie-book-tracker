@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Search books and movies and keep a catalog of the titles you care about.">
+  <meta name="description" content="Track the books you read and the movies you watch. Save your favorites and see what you finished.">
   <title>Movie and Book Tracker</title>
   <link rel="icon" type="image/svg+xml" href="images/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,18 +28,30 @@
         </select>
         <label for="search-input" class="visually-hidden">Title or author</label>
         <input type="search" id="search-input" placeholder="Search by title or author" required>
-        <button type="submit" class="btn">Search</button>
+        <button type="submit" class="btn btn-primary">Search</button>
       </form>
       <p id="search-message" class="message" role="status"></p>
       <div id="search-results" class="grid"></div>
     </section>
 
-    <section class="catalog" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Catalog</h2>
-      <p id="catalog-message" class="message" role="status"></p>
-      <div id="catalog-grid" class="grid"></div>
+    <section class="library" aria-labelledby="library-title">
+      <h2 id="library-title">My library</h2>
+      <nav id="tabs" class="tabs" aria-label="Library filters">
+        <button class="tab active" data-tab="all">All</button>
+        <button class="tab" data-tab="favorites">Favorites</button>
+        <button class="tab" data-tab="waitlist">Waitlist</button>
+        <button class="tab" data-tab="in-progress">In progress</button>
+        <button class="tab" data-tab="finished">Finished</button>
+        <button class="tab" data-tab="not-recommended">Not recommended</button>
+      </nav>
+      <p id="library-message" class="message" role="status"></p>
+      <div id="library-grid" class="grid"></div>
     </section>
   </main>
+
+  <dialog id="details-modal" class="modal" aria-labelledby="modal-title">
+    <div id="modal-content"></div>
+  </dialog>
 
   <footer class="footer">
     <p>WDD 330 final project &middot; Jeremias Davison &middot; Data from Open Library and OMDb</p>
