@@ -48,6 +48,7 @@ export class StorageManager {
       status: "waitlist",
       liked: false,
       notRecommended: false,
+      comment: "",
       ...newItem
     });
     this.saveAll(items);

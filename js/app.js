@@ -138,6 +138,11 @@ function drawModal(item, extra) {
       showLibrary();
       drawModal(updated, extra);
     },
+    onSaveComment: (text) => {
+      storage.update(item.id, { comment: text });
+      showLibrary();
+      showFeedback("Note saved.");
+    },
     onRemove: () => {
       storage.remove(item.id);
       modal.close();
@@ -148,6 +153,11 @@ function drawModal(item, extra) {
   };
 
   modalContent.replaceChildren(renderDetails(item, extra, handlers));
+}
+
+function showFeedback(text) {
+  const feedback = document.querySelector("#modal-feedback");
+  if (feedback) feedback.textContent = text;
 }
 
 modal.addEventListener("click", (event) => {

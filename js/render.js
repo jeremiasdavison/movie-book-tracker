@@ -131,12 +131,26 @@ export function renderDetails(item, extra, handlers) {
     });
     wrapper.append(actions);
 
+    const label = makeElement("label", "", "My notes, review or favorite quote");
+    label.htmlFor = "comment-box";
+    const textarea = makeElement("textarea");
+    textarea.id = "comment-box";
+    textarea.value = item.comment || "";
+    wrapper.append(label, textarea);
+
+    const saveBtn = makeElement("button", "btn btn-primary", "Save note");
+    saveBtn.addEventListener("click", () => handlers.onSaveComment(textarea.value.trim()));
     const removeBtn = makeElement("button", "btn", "Remove from library");
     removeBtn.addEventListener("click", handlers.onRemove);
     const footer = makeElement("div", "modal-footer");
-    footer.append(removeBtn);
+    footer.append(saveBtn, removeBtn);
     wrapper.append(footer);
   }
+
+  const feedback = makeElement("p", "message");
+  feedback.id = "modal-feedback";
+  feedback.setAttribute("role", "status");
+  wrapper.append(feedback);
 
   const closeBtn = makeElement("button", "btn", "Close");
   closeBtn.addEventListener("click", handlers.onClose);

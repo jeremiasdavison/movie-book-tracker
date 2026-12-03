@@ -98,7 +98,8 @@ section {
 .btn:focus-visible,
 .tab:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--soft);
   outline-offset: 2px;
 }
@@ -285,6 +286,20 @@ select:focus-visible {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 1rem 0;
+}
+
+.modal textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 1px solid #b9c2bd;
+  border-radius: 6px;
+}
+
+.modal label {
+  font-weight: 600;
 }
 
 .modal-footer {
