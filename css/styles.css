@@ -117,6 +117,47 @@ textarea:focus-visible {
   padding: 0.6rem;
   border: 1px solid #b9c2bd;
   border-radius: 6px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+/* The search box grows a little and gets a soft glow while it has focus. */
+.search-form input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 4px rgba(104, 186, 127, 0.35);
+}
+
+.library-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stats {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Animated dots while a search is running. */
+.message.loading::after {
+  content: "";
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.5rem;
+  border: 2px solid var(--soft);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .message {
@@ -165,6 +206,20 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   transition: transform 0.2s, box-shadow 0.2s;
+  /* Cards fade in one after another; --i is set from JavaScript. */
+  animation: card-in 0.35s ease backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .card:hover {
@@ -329,7 +384,9 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .modal {
+  .modal,
+  .search-form input,
+  .message.loading::after {
     transition: none;
     animation: none;
   }

@@ -35,16 +35,21 @@
     </section>
 
     <section class="library" aria-labelledby="library-title">
-      <h2 id="library-title">My library</h2>
+      <div class="library-head">
+        <h2 id="library-title">My library</h2>
+        <button type="button" id="share-library" class="btn">Share my list</button>
+      </div>
+      <p id="library-stats" class="stats"></p>
       <nav id="tabs" class="tabs" aria-label="Library filters">
-        <button class="tab active" data-tab="all">All</button>
-        <button class="tab" data-tab="favorites">Favorites</button>
-        <button class="tab" data-tab="waitlist">Waitlist</button>
-        <button class="tab" data-tab="in-progress">In progress</button>
-        <button class="tab" data-tab="finished">Finished</button>
-        <button class="tab" data-tab="not-recommended">Not recommended</button>
+        <button type="button" class="tab active" data-tab="all">All</button>
+        <button type="button" class="tab" data-tab="favorites">Favorites</button>
+        <button type="button" class="tab" data-tab="waitlist">Waitlist</button>
+        <button type="button" class="tab" data-tab="in-progress">In progress</button>
+        <button type="button" class="tab" data-tab="finished">Finished</button>
+        <button type="button" class="tab" data-tab="not-recommended">Not recommended</button>
       </nav>
       <p id="library-message" class="message" role="status"></p>
+      <p id="share-message" class="message" role="status"></p>
       <div id="library-grid" class="grid"></div>
     </section>
   </main>

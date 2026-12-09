@@ -28,8 +28,9 @@ function statusTag(item) {
   return makeElement("span", "tag", "Waitlist");
 }
 
-export function renderSearchCard(item, alreadySaved, onAdd, onDetails) {
+export function renderSearchCard(item, alreadySaved, onAdd, onDetails, index = 0) {
   const card = makeElement("article", "card");
+  card.style.setProperty("--i", index);
   card.append(makeCover(item));
 
   const body = makeElement("div", "card-body");
@@ -53,8 +54,9 @@ export function renderSearchCard(item, alreadySaved, onAdd, onDetails) {
   return card;
 }
 
-export function renderLibraryCard(item, onOpen) {
+export function renderLibraryCard(item, onOpen, index = 0) {
   const card = makeElement("article", "card");
+  card.style.setProperty("--i", index);
   card.append(makeCover(item));
 
   const body = makeElement("div", "card-body");
@@ -139,11 +141,13 @@ export function renderDetails(item, extra, handlers) {
     wrapper.append(label, textarea);
 
     const saveBtn = makeElement("button", "btn btn-primary", "Save note");
+    const shareBtn = makeElement("button", "btn", "Share");
+    shareBtn.addEventListener("click", handlers.onShare);
     saveBtn.addEventListener("click", () => handlers.onSaveComment(textarea.value.trim()));
     const removeBtn = makeElement("button", "btn", "Remove from library");
     removeBtn.addEventListener("click", handlers.onRemove);
     const footer = makeElement("div", "modal-footer");
-    footer.append(saveBtn, removeBtn);
+    footer.append(saveBtn, shareBtn, removeBtn);
     wrapper.append(footer);
   }
 

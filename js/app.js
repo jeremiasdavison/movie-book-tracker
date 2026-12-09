@@ -1,6 +1,7 @@
 import { ApiService } from "./api.js";
 import { StorageManager } from "./storage.js";
 import { renderSearchCard, renderLibraryCard, renderDetails } from "./render.js";
+import { buildItemText, buildShareText, shareText } from "./share.js";
 
 const api = new ApiService();
 const storage = new StorageManager();
@@ -13,6 +14,9 @@ const searchResults = document.querySelector("#search-results");
 const tabs = document.querySelector("#tabs");
 const libraryGrid = document.querySelector("#library-grid");
 const libraryMessage = document.querySelector("#library-message");
+const libraryStats = document.querySelector("#library-stats");
+const shareButton = document.querySelector("#share-library");
+const shareMessage = document.querySelector("#share-message");
 const modal = document.querySelector("#details-modal");
 const modalContent = document.querySelector("#modal-content");
 
@@ -36,8 +40,23 @@ function filterItems(items, tab) {
   }
 }
 
+// Count each status with reduce and show a one-line summary above the tabs.
+function showStats(allItems) {
+  const counts = allItems.reduce((totals, item) => {
+    totals[item.type] += 1;
+    if (item.status === "finished") totals.finished += 1;
+    if (item.liked) totals.liked += 1;
+    return totals;
+  }, { book: 0, movie: 0, finished: 0, liked: 0 });
+
+  libraryStats.textContent =
+    `${counts.book} books · ${counts.movie} movies · ${counts.finished} finished · ${counts.liked} favorites`;
+}
+
 function showLibrary() {
-  const items = filterItems(storage.getAll() || [], currentTab);
+  const allItems = storage.getAll() || [];
+  showStats(allItems);
+  const items = filterItems(allItems, currentTab);
   libraryGrid.replaceChildren();
 
   if (items.length === 0) {
@@ -45,8 +64,8 @@ function showLibrary() {
     return;
   }
   libraryMessage.textContent = "";
-  items.forEach((item) => {
-    libraryGrid.append(renderLibraryCard(item, (selected) => openModal(selected.id)));
+  items.forEach((item, index) => {
+    libraryGrid.append(renderLibraryCard(item, (selected) => openModal(selected.id), index));
   });
 }
 
@@ -60,12 +79,13 @@ tabs.addEventListener("click", (event) => {
 
 function showResults() {
   searchResults.replaceChildren();
-  lastResults.forEach((item) => {
+  lastResults.forEach((item, index) => {
     const card = renderSearchCard(
       item,
       storage.has(item.id),
       addToLibrary,
-      (selected) => openModal(selected.id, selected)
+      (selected) => openModal(selected.id, selected),
+      index
     );
     searchResults.append(card);
   });
@@ -77,6 +97,7 @@ searchForm.addEventListener("submit", async (event) => {
   if (!query) return;
 
   searchMessage.textContent = "Searching...";
+  searchMessage.classList.add("loading");
   searchResults.replaceChildren();
 
   try {
@@ -88,7 +109,14 @@ searchForm.addEventListener("submit", async (event) => {
     showResults();
   } catch (error) {
     searchMessage.textContent = error.message || "Something went wrong. Try again.";
+  } finally {
+    searchMessage.classList.remove("loading");
   }
+});
+
+shareButton.addEventListener("click", async () => {
+  const items = storage.getAll() || [];
+  shareMessage.textContent = await shareText("My library", buildShareText(items));
 });
 
 function addToLibrary(item) {
@@ -142,6 +170,9 @@ function drawModal(item, extra) {
       storage.update(item.id, { comment: text });
       showLibrary();
       showFeedback("Note saved.");
+    },
+    onShare: async () => {
+      showFeedback(await shareText(item.title, buildItemText(currentItem(item))));
     },
     onRemove: () => {
       storage.remove(item.id);
